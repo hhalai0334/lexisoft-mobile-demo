@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Lexis Loft Library — Mobile App</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;0,800;1,400;1,600&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&display=swap" rel="stylesheet"/>
+
+<script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background: #0F1B30;
+    height: 100vh;
+    width: 100vw;
+    display: flex;
+    align-items: flex-start;
+    justify-content: center;
+    font-family: 'DM Sans', sans-serif;
+    overflow: hidden;
+    padding-top: 16px;
+  }
+
+  /* Subtle linen texture background */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background:
+      radial-gradient(ellipse at 20% 20%, rgba(196,150,58,0.08) 0%, transparent 50%),
+      radial-gradient(ellipse at 80% 80%, rgba(123,167,212,0.06) 0%, transparent 50%),
+      #0F1B30;
+    pointer-events: none;
+  }
+
+  /* ── iPhone 15 Pro frame ───────────────────────────── */
+  .phone-frame {
+    position: relative;
+    width: 393px;
+    height: 852px;
+    flex-shrink: 0;
+  }
+
+  /* Outer body */
+  .phone-body {
+    position: absolute;
+    inset: 0;
+    border-radius: 55px;
+    background: linear-gradient(160deg, #2A2A2C 0%, #1C1C1E 40%, #111113 100%);
+    box-shadow:
+      0 0 0 1px rgba(255,255,255,0.08),
+      0 0 0 2px rgba(0,0,0,0.8),
+      inset 0 0 0 1px rgba(255,255,255,0.04),
+      0 40px 120px rgba(0,0,0,0.7),
+      0 8px 32px rgba(0,0,0,0.4);
+  }
+
+  /* Side buttons */
+  .phone-btn-vol-up, .phone-btn-vol-dn, .phone-btn-side, .phone-btn-action {
+    position: absolute;
+    background: linear-gradient(180deg, #3A3A3C, #2A2A2C);
+    border-radius: 2px;
+  }
+  .phone-btn-action {
+    left: -3px; top: 100px;
+    width: 4px; height: 32px;
+    border-radius: 2px 0 0 2px;
+  }
+  .phone-btn-vol-up {
+    left: -3px; top: 170px;
+    width: 4px; height: 56px;
+    border-radius: 2px 0 0 2px;
+  }
+  .phone-btn-vol-dn {
+    left: -3px; top: 240px;
+    width: 4px; height: 56px;
+    border-radius: 2px 0 0 2px;
+  }
+  .phone-btn-side {
+    right: -3px; top: 190px;
+    width: 4px; height: 80px;
+    border-radius: 0 2px 2px 0;
+  }
+
+  /* Screen area */
+  .phone-screen {
+    position: absolute;
+    top: 8px; left: 8px; right: 8px; bottom: 8px;
+    border-radius: 48px;
+    overflow: hidden;
+    background: #FDFAF3;
+  }
+
+  /* Dynamic island */
+  .dynamic-island {
+    position: absolute;
+    top: 13px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 120px;
+    height: 34px;
+    background: #000;
+    border-radius: 20px;
+    z-index: 1000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+  }
+  .dynamic-island::before {
+    content: '';
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: #1A1A1A;
+    border: 1.5px solid #333;
+  }
+  .dynamic-island::after {
+    content: '';
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: #0D2B4A;
+    border: 1.5px solid #1A3A5A;
+    box-shadow: 0 0 6px #3B82F6;
+  }
+
+  /* Home indicator */
+  .home-indicator {
+    position: absolute;
+    bottom: 10px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 120px;
+    height: 4px;
+    background: rgba(255,255,255,0.3);
+    border-radius: 2px;
+    z-index: 999;
+  }
+
+  /* React mount */
+  #app-root {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+  }
+
+  /* Scrollbar styling inside the app */
+  #app-root *::-webkit-scrollbar { width: 0; height: 0; }
+
+  /* ── Desktop chrome ────────────────────────────────── */
+  .desktop-chrome {
+    position: fixed;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 28px;
+    pointer-events: none;
+    z-index: 10;
+  }
+
+  .app-label {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    pointer-events: auto;
+    opacity: 0.65;
+  }
+  .app-label-logo {
+    width: 28px;
+    height: 28px;
+    border-radius: 8px;
+    background: linear-gradient(145deg,#C4963A,#A07828);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .app-label span {
+    font-size: 13px;
+    color: rgba(255,255,255,0.55);
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    font-weight: 500;
+  }
+
+  .nav-hints {
+    display: flex;
+    gap: 16px;
+    pointer-events: auto;
+  }
+  .hint-pill {
+    padding: 7px 14px;
+    border-radius: 8px;
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(255,255,255,0.08);
+    color: rgba(255,255,255,0.45);
+    font-size: 12px;
+    cursor: pointer;
+    font-family: 'DM Sans', sans-serif;
+    transition: all 0.15s;
+    text-align: left;
+    white-space: nowrap;
+    width: 100%;
+    display: block;
+  }
+  .hint-pill:hover {
+    background: rgba(196,150,58,0.15);
+    border-color: rgba(196,150,58,0.3);
+    color: rgba(255,255,255,0.85);
+    transform: translateX(3px);
+  }
+
+  /* Responsive scaling — handled by JS */
+  .phone-wrapper {
+    transform-origin: top center;
+    flex-shrink: 0;
+  }
+</style>
+</head>
+<body>
+
+<!-- Background decorative elements -->
+<div style="position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:0;">
+  <div style="position:absolute;width:600px;height:600px;border-radius:50%;background:rgba(196,150,58,0.04);top:-200px;right:-200px;"></div>
+  <div style="position:absolute;width:400px;height:400px;border-radius:50%;background:rgba(123,167,212,0.04);bottom:-150px;left:-100px;"></div>
+</div>
+
+<!-- App label — top left, above nav -->
+<div style="position:fixed;top:16px;left:20px;z-index:20;display:flex;align-items:center;gap:8px;opacity:0.55;">
+  <div style="width:20px;height:20px;border-radius:6px;background:linear-gradient(145deg,#C4963A,#A07828);display:flex;align-items:center;justify-content:center;">
+    <svg width="11" height="11" viewBox="0 0 14 14" fill="none"><rect x="1" y="1" width="5" height="12" rx="1" fill="white"/><rect x="8" y="1" width="5" height="12" rx="1" fill="white" opacity=".6"/></svg>
+  </div>
+  <span style="font-family:'DM Sans',sans-serif;font-size:11px;color:rgba(255,255,255,0.5);letter-spacing:0.08em;text-transform:uppercase;font-weight:500;">Lexis Loft Library</span>
+</div>
+
+<!-- Phone frame -->
+<div class="phone-wrapper">
+  <div class="phone-frame">
+    <!-- Physical body -->
+    <div class="phone-body"></div>
+
+    <!-- Hardware buttons -->
+    <div class="phone-btn-action"></div>
+    <div class="phone-btn-vol-up"></div>
+    <div class="phone-btn-vol-dn"></div>
+    <div class="phone-btn-side"></div>
+
+    <!-- Screen -->
+    <div class="phone-screen">
+      <!-- Dynamic Island -->
+      <div class="dynamic-island"></div>
+
+      <!-- App content -->
+      <div id="app-root"></div>
+
+      <!-- Home indicator -->
+      <div class="home-indicator"></div>
+    </div>
+  </div>
+</div>
+
+<!-- Quick-jump nav panel — left side -->
+<div style="position:fixed;left:20px;top:50%;transform:translateY(-50%);z-index:20;display:flex;flex-direction:column;gap:4px;align-items:flex-start;">
+  <div style="font-family:'DM Sans',sans-serif;font-size:10px;font-weight:600;letter-spacing:0.1em;text-transform:uppercase;color:rgba(255,255,255,0.25);margin-bottom:6px;padding-left:2px;">Jump to</div>
+  <div id="quick-nav" style="display:flex;flex-direction:column;gap:4px;"></div>
+</div>
+
+<!-- Load component scripts in order -->
+<script type="text/babel" src="lexis-loft/ll-data.jsx"></script>
+<script type="text/babel" src="lexis-loft/ll-components.jsx"></script>
+<script type="text/babel" src="lexis-loft/ll-auth.jsx"></script>
+<script type="text/babel" src="lexis-loft/ll-discovery.jsx"></script>
+<script type="text/babel" src="lexis-loft/ll-actions.jsx"></script>
+<script type="text/babel" src="lexis-loft/ll-library.jsx"></script>
+<script type="text/babel" src="lexis-loft/ll-account.jsx"></script>
+<script type="text/babel" src="lexis-loft/ll-app.jsx"></script>
+
+<script>
+// Quick-jump navigation shortcuts
+const shortcuts = [
+  { label: "🏠 Home",          screen: "home"         },
+  { label: "🔍 Search",        screen: "search"       },
+  { label: "📚 Library",       screen: "myLibrary"    },
+  { label: "❤️ Wishlist",      screen: "wishlist"     },
+  { label: "👤 Account",       screen: "account"      },
+  { label: "📖 Book Detail",   screen: "bookDetail", params: { bookId: 1 } },
+  { label: "🛒 Cart",          screen: "cart"         },
+  { label: "⚙️ Settings",      screen: "settings"     },
+  { label: "📷 Scanner",       screen: "scanner"      },
+  { label: "🔔 Notif.",        screen: "notifications"},
+  { label: "📋 Orders",        screen: "orderHistory" },
+  { label: "❓ Help",          screen: "help"         },
+];
+
+window.__navigateTo = null; // will be set by app after mount
+
+const nav = document.getElementById('quick-nav');
+shortcuts.forEach(({ label, screen, params }) => {
+  const btn = document.createElement('button');
+  btn.textContent = label;
+  btn.className = 'hint-pill';
+  btn.onclick = () => {
+    if (window.__navigateTo) window.__navigateTo(screen, params);
+  };
+  nav.appendChild(btn);
+});
+</script>
+
+<!-- Expose navigate globally after React mounts -->
+<script type="text/babel">
+// Patch navigate into window so quick-nav can call it
+const _orig = ReactDOM.createRoot;
+// We override ll-app to expose navigate after mount
+// This runs after ll-app.jsx mounts, safe to patch via custom event
+(function patchNavigate() {
+  const interval = setInterval(() => {
+    // ll-app sets window.__llNavigate after first render
+    if (window.__llNavigate) {
+      window.__navigateTo = window.__llNavigate;
+      clearInterval(interval);
+    }
+  }, 100);
+})();
+</script>
+
+<script>
+// Dynamic phone scaling — fills viewport height
+function scalePhone() {
+  const wrapper = document.querySelector('.phone-wrapper');
+  if (!wrapper) return;
+  const PHONE_H = 852;
+  const PHONE_W = 393;
+  const PAD_TOP = 16;
+  const PAD_BOTTOM = 16;
+  const LEFT_NAV_W = 160; // left nav panel width
+  const PAD_RIGHT = 20;
+  const availH = window.innerHeight - PAD_TOP - PAD_BOTTOM;
+  const availW = window.innerWidth - LEFT_NAV_W - PAD_RIGHT;
+  const scaleH = availH / PHONE_H;
+  const scaleW = availW / PHONE_W;
+  const scale  = Math.min(scaleH, scaleW); // no upscale cap needed — always fits
+  wrapper.style.transform = `scale(${scale})`;
+}
+scalePhone();
+window.addEventListener('resize', scalePhone);
+</script>
+</body>
+</html>

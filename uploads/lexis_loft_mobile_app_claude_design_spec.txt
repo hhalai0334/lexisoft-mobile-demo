@@ -1,0 +1,580 @@
+LEXIS LOFT LIBRARY
+MOBILE APP UI/UX SPECIFICATION FOR CLAUDE DESIGN
+Android and iOS
+
+Purpose:
+Use this document as the standalone input for Claude Design or any UI/UX generation model to create the Android and iOS Mobile App design for Lexis Loft Library.
+
+================================================================================
+1. PRODUCT OVERVIEW
+================================================================================
+
+The Lexis Loft Library Mobile App allows patrons to browse the library catalogue, search books, borrow digital books, place holds, view purchase history, manage wishlist, purchase books using mobile checkout, receive push notifications, scan barcodes/QR codes for physical book lookup, and access recently viewed items or saved reading lists offline.
+
+================================================================================
+2. MOBILE APP USERS
+================================================================================
+
+Patrons:
+- Registered users who borrow, buy, reserve, and track books from mobile.
+
+Returning Readers:
+- Users who regularly check active loans, holds, wishlist, and purchase history.
+
+In-Library Visitors:
+- Users who scan physical book barcodes or QR codes to find book information.
+
+================================================================================
+3. DESIGN GOALS
+================================================================================
+
+- Make the app feel native, fast, and simple.
+- Prioritize quick search and book discovery.
+- Make loans, holds, wishlist, and purchase history easy to access.
+- Support push notifications for due dates, new arrivals, order updates, and promotions.
+- Support offline access for recently viewed items and saved reading lists.
+- Support both Android and iOS UX conventions.
+
+================================================================================
+4. VISUAL DESIGN DIRECTION
+================================================================================
+
+Style:
+- Modern, calm, readable, book-focused, mobile-first.
+
+Layout:
+- Bottom tab navigation.
+- Large search entry.
+- Book cover-focused cards.
+- Clear status badges.
+- Simple account dashboard.
+- Native-feeling forms and transitions.
+
+Colors:
+- Deep navy.
+- Warm cream.
+- Muted gold.
+- White.
+- Soft gray.
+- Green, orange, and red status colors.
+
+================================================================================
+5. MOBILE APP INFORMATION ARCHITECTURE
+================================================================================
+
+Bottom navigation tabs:
+- Home.
+- Search.
+- My Library.
+- Wishlist.
+- Account.
+
+Additional stack screens:
+- Login.
+- Register.
+- Forgot Password.
+- Book Detail.
+- Borrow Confirmation.
+- Hold Confirmation.
+- Cart.
+- Checkout.
+- Order Confirmation.
+- Order History.
+- Notifications.
+- Barcode/QR Scanner.
+- Saved Reading Lists.
+- Recently Viewed.
+- Settings.
+- Help/FAQ.
+
+================================================================================
+6. MOBILE APP CORE COMPONENTS
+================================================================================
+
+Mobile Book Card:
+- Cover image.
+- Title.
+- Author.
+- Availability badge.
+- Price if purchasable.
+- Borrow/Buy quick action.
+
+Search Bar:
+- Keyword search.
+- Auto-complete.
+- Recent searches.
+- Filter button.
+
+Filter Sheet:
+- Genre.
+- Author.
+- Language.
+- Publication year.
+- Availability.
+- Format.
+- Rating.
+
+Bottom Navigation:
+- Persistent main app navigation.
+
+Push Notification Cards:
+- Used in notification center.
+
+Empty States:
+- No active loans.
+- No holds.
+- No wishlist items.
+- No purchase history.
+- No offline items.
+
+================================================================================
+7. SCREEN-BY-SCREEN SPECIFICATION
+================================================================================
+
+7.1 Splash Screen
+Purpose:
+Show brand while app loads.
+
+Content:
+- Logo.
+- App name.
+- Loading indicator.
+
+7.2 Onboarding Screens
+Purpose:
+Introduce key app benefits.
+
+Screens:
+- Browse 65,000+ books.
+- Borrow digital books and manage holds.
+- Buy books securely online.
+- Get reminders and updates.
+
+CTA:
+Get Started.
+
+7.3 Login Screen
+Purpose:
+Allow patrons to sign in.
+
+Fields/actions:
+- Email.
+- Password.
+- Login.
+- Continue with Google.
+- Continue with Facebook.
+- Forgot Password.
+- Create Account.
+
+7.4 Register Screen
+Purpose:
+Create patron account.
+
+Fields:
+- Name.
+- Email.
+- Password.
+- Confirm password.
+
+Success state:
+Account created. Please verify your email.
+
+7.5 Forgot Password Screen
+Purpose:
+Allow password reset.
+
+Field:
+- Email.
+
+Success state:
+Password reset instructions have been sent.
+
+7.6 Home Screen
+Purpose:
+Provide personalized entry into catalogue and account activity.
+
+Sections:
+- Search bar.
+- Continue browsing.
+- New arrivals.
+- Bestsellers.
+- Staff picks.
+- On-sale books.
+- Active loan reminder.
+- Hold notification if available.
+
+7.7 Search Screen
+Purpose:
+Search and filter books.
+
+Layout:
+- Search input.
+- Recent searches.
+- Filter button.
+- Results list/grid.
+- Sort option.
+
+7.8 Search Results Screen
+Purpose:
+Display search results with filters and sorting.
+
+Content:
+- Search query.
+- Result count.
+- Book cards.
+- Filter bottom sheet.
+- Sort menu.
+- No results state.
+
+7.9 Filter Bottom Sheet
+Purpose:
+Allow mobile-friendly filtering.
+
+Filters:
+- Genre.
+- Author.
+- Language.
+- Publication year.
+- Availability.
+- Format.
+- Rating.
+
+Actions:
+- Apply Filters.
+- Clear Filters.
+
+7.10 Book Detail Screen
+Purpose:
+Display book information and actions.
+
+Content:
+- Cover.
+- Title.
+- Author.
+- Rating.
+- Synopsis.
+- ISBN.
+- Availability.
+- Reviews.
+- Similar titles.
+
+CTAs:
+- Borrow Book.
+- Buy Now.
+- Reserve Book.
+- Add to Wishlist.
+
+7.11 Borrow Confirmation Screen
+Purpose:
+Confirm successful digital loan.
+
+Content:
+- Book cover.
+- Title.
+- Due date.
+- Reminder note.
+
+CTA:
+View My Library.
+
+7.12 Hold Confirmation Screen
+Purpose:
+Confirm hold or reservation.
+
+Content:
+- Book title.
+- Hold status.
+- Notification message.
+
+CTA:
+View Holds.
+
+7.13 My Library Screen
+Purpose:
+Show active loans, holds, and reading activity.
+
+Tabs:
+- Active Loans.
+- Holds.
+- Purchase History.
+- Recently Viewed.
+- Saved Reading Lists.
+
+7.14 Active Loan Detail
+Purpose:
+Show borrowed book information.
+
+Actions:
+- View book.
+- Request renewal.
+- View due date.
+
+7.15 Holds Screen
+Purpose:
+Show active holds and reservations.
+
+Content:
+- Book title.
+- Hold status.
+- Date placed.
+- Availability status.
+
+Actions:
+- View book.
+- Cancel hold.
+
+7.16 Wishlist Screen
+Purpose:
+Show saved books.
+
+Actions:
+- Buy.
+- Borrow.
+- Reserve.
+- Remove.
+
+7.17 Cart Screen
+Purpose:
+Review books before checkout.
+
+Content:
+- Cart items.
+- Price summary.
+- Discount code.
+- Checkout button.
+
+7.18 Checkout Screen
+Purpose:
+Complete mobile purchase.
+
+Payment:
+- Use Stripe mobile SDK concept.
+
+Content:
+- Order summary.
+- Payment method.
+- Currency.
+- Confirm payment CTA.
+
+7.19 Order Confirmation Screen
+Purpose:
+Confirm purchase.
+
+Content:
+- Success message.
+- Order number.
+- Invoice link.
+- View order CTA.
+
+7.20 Order History Screen
+Purpose:
+Show previous orders.
+
+Data:
+- Order number.
+- Date.
+- Amount.
+- Status.
+- Items.
+
+7.21 Notifications Screen
+Purpose:
+Show due dates, new arrivals, order updates, and promotions.
+
+Notification types:
+- Due date.
+- New arrival.
+- Order update.
+- Promotion.
+
+7.22 Barcode / QR Scanner Screen
+Purpose:
+Allow physical book lookup inside the library.
+
+Layout:
+- Camera scanner.
+- Manual entry fallback.
+- Permission prompt.
+- Scan result screen.
+
+Error state:
+Camera access is required to scan a book code.
+
+7.23 Recently Viewed Offline Screen
+Purpose:
+Allow offline browsing of recently viewed items.
+
+Offline state:
+You are offline. Showing saved recently viewed items.
+
+7.24 Saved Reading Lists Screen
+Purpose:
+Allow users to access saved reading lists online or offline.
+
+7.25 Account Screen
+Purpose:
+Manage user profile and settings.
+
+Sections:
+- Profile.
+- Preferences.
+- Purchase history.
+- Notifications.
+- Language.
+- Help/FAQ.
+- Logout.
+
+7.26 Settings Screen
+Purpose:
+Manage app preferences.
+
+Settings:
+- Language.
+- Push notifications.
+- Email preferences.
+- Privacy options.
+- Account deactivation.
+- Data export/delete request.
+
+7.27 Help / FAQ Screen
+Purpose:
+Provide support content for borrowing, buying, account access, holds, and notifications.
+
+================================================================================
+8. MOBILE APP USER FLOWS
+================================================================================
+
+Flow 1 — First Launch:
+- User opens app.
+- Splash screen appears.
+- Onboarding appears.
+- User taps Get Started.
+- App shows Login/Register options.
+
+Flow 2 — Search and Borrow:
+- User opens Search.
+- Enters title/keyword.
+- App displays results.
+- User opens book detail.
+- User taps Borrow Book.
+- System confirms availability.
+- Borrow confirmation appears.
+- Book appears in My Library.
+
+Flow 3 — Reserve a Book:
+- User opens unavailable book.
+- User taps Reserve Book.
+- System places hold.
+- Hold confirmation appears.
+- Hold appears in My Library.
+
+Flow 4 — Buy a Book:
+- User opens book detail.
+- User taps Buy Now.
+- App opens checkout.
+- User confirms payment using Stripe.
+- Order confirmation appears.
+- Purchase appears in purchase history.
+
+Flow 5 — Scan Physical Book:
+- User opens scanner.
+- App requests camera permission.
+- User scans barcode or QR code.
+- App displays matching book.
+- User views details or adds to wishlist.
+
+Flow 6 — Offline Mode:
+- User loses internet connection.
+- App detects offline state.
+- App shows recently viewed items and saved reading lists.
+- Actions requiring network are disabled.
+- App syncs when connection returns.
+
+================================================================================
+9. STATES AND EDGE CASES
+================================================================================
+
+- Offline mode.
+- No search results.
+- No active loans.
+- No holds.
+- Empty wishlist.
+- Empty purchase history.
+- Failed payment.
+- Payment cancelled.
+- Push notification disabled.
+- Camera permission denied.
+- Session expired.
+- API unavailable.
+- Slow network.
+- Book unavailable.
+- App update required.
+
+================================================================================
+10. PUSH NOTIFICATION COPY
+================================================================================
+
+Due Date Reminder:
+Your borrowed book is due soon. Open Lexis Loft Library to view your loan.
+
+New Arrival:
+New books have arrived. Explore the latest titles today.
+
+Order Update:
+Your book order has been updated. Tap to view details.
+
+Promotion:
+Special offer available on selected books. Browse on-sale titles now.
+
+================================================================================
+11. CLAUDE DESIGN GENERATION PROMPT
+================================================================================
+
+Create a polished, production-ready Android and iOS Mobile App UI for Lexis Loft Library.
+
+Design a native-feeling mobile library and eCommerce app where patrons can browse and search books, view book details, borrow digital books, place holds, buy books using Stripe mobile checkout, view active loans, holds, purchase history, wishlist, receive push notifications, scan barcode/QR codes for physical book lookup, and access recently viewed items and saved reading lists offline.
+
+Use a clean, modern, trustworthy library-inspired visual style consistent with the public website: deep navy, warm cream, muted gold, soft grays, and clear status colors. The app should feel fast, simple, accessible, and native to both Android and iOS.
+
+Generate screens for:
+- Splash
+- Onboarding
+- Login
+- Register
+- Forgot Password
+- Home
+- Search
+- Search Results
+- Filter Bottom Sheet
+- Book Detail
+- Borrow Confirmation
+- Hold Confirmation
+- My Library
+- Active Loans
+- Holds
+- Wishlist
+- Cart
+- Checkout
+- Order Confirmation
+- Order History
+- Notifications
+- Barcode/QR Scanner
+- Recently Viewed Offline
+- Saved Reading Lists
+- Account
+- Settings
+- Help/FAQ
+
+Include:
+- Bottom tab navigation
+- Stack navigation
+- Book cards
+- Availability badges
+- Borrow, reserve, and buy CTAs
+- Mobile checkout flow
+- Push notification examples
+- Offline mode states
+- Camera permission states
+- Empty, loading, error, success, and offline states
+- iOS and Android native behavior considerations
+- Accessible touch targets and readable typography
